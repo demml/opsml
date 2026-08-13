@@ -1,6 +1,10 @@
 import type { ChartConfiguration, ChartDataset } from "chart.js";
 import { format } from "date-fns";
-import { getChartTheme, getTooltip } from "$lib/components/viz/utils";
+import {
+  getChartTheme,
+  getSeriesColors,
+  getTooltip,
+} from "$lib/components/viz/utils";
 import type {
   AgentMetricBucket,
   ModelCostBreakdown,
@@ -11,18 +15,24 @@ import type {
   GenAiSpanRecord,
 } from "$lib/components/scouter/genai/types";
 
-const PALETTE = {
-  primary: "rgba(163, 135, 239, 1)",
-  primarySoft: "rgba(163, 135, 239, 0.55)",
-  secondary: "rgba(95, 214, 141, 1)",
-  secondarySoft: "rgba(95, 214, 141, 0.55)",
-  tertiary: "rgba(135, 170, 240, 1)",
-  tertiarySoft: "rgba(135, 170, 240, 0.55)",
-  warning: "rgba(249, 178, 94, 1)",
-  warningSoft: "rgba(249, 178, 94, 0.55)",
-  error: "rgba(254, 108, 107, 1)",
-  errorSoft: "rgba(254, 108, 107, 0.55)",
-};
+// Resolved per call, not at module scope: the themed --chart-series-* tokens
+// are only readable once the document exists, and they change with the brand.
+function palette() {
+  const s = getSeriesColors(1);
+  const soft = getSeriesColors(0.55);
+  return {
+    primary: s[0],
+    primarySoft: soft[0],
+    secondary: s[1],
+    secondarySoft: soft[1],
+    tertiary: s[2],
+    tertiarySoft: soft[2],
+    warning: s[4],
+    warningSoft: soft[4],
+    error: s[5],
+    errorSoft: soft[5],
+  };
+}
 
 function timeAxis(theme: ReturnType<typeof getChartTheme>) {
   return {
@@ -73,6 +83,7 @@ function valueAxis(
 export function buildVolumeChart(
   buckets: AgentMetricBucket[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const labels = buckets.map((b) => new Date(b.bucket_start));
   return {
@@ -120,6 +131,7 @@ export function buildVolumeChart(
 export function buildLatencyChart(
   buckets: AgentMetricBucket[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const labels = buckets.map((b) => new Date(b.bucket_start));
   return {
@@ -178,6 +190,7 @@ export function buildLatencyChart(
 export function buildTokenChart(
   buckets: AgentMetricBucket[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const labels = buckets.map((b) => new Date(b.bucket_start));
   return {
@@ -239,12 +252,13 @@ export function buildTokenChart(
 export function buildCostChart(
   costByModel: ModelCostBreakdown[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const sorted = [...costByModel]
     .filter((m) => (m.total_cost ?? 0) > 0)
     .sort((a, b) => (b.total_cost ?? 0) - (a.total_cost ?? 0));
   const labels = sorted.map((m) => m.model);
-  const palette = [
+  const fills = [
     PALETTE.primarySoft,
     PALETTE.secondarySoft,
     PALETTE.tertiarySoft,
@@ -266,7 +280,7 @@ export function buildCostChart(
         {
           label: "spend ($)",
           data: sorted.map((m) => m.total_cost ?? 0),
-          backgroundColor: sorted.map((_, i) => palette[i % palette.length]),
+          backgroundColor: sorted.map((_, i) => fills[i % fills.length]),
           borderColor: sorted.map((_, i) => borders[i % borders.length]),
           borderWidth: 1,
         },
@@ -295,6 +309,7 @@ export function buildCostChart(
 export function buildErrorRateChart(
   buckets: AgentMetricBucket[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const labels = buckets.map((b) => new Date(b.bucket_start));
   return {
@@ -332,6 +347,7 @@ export function buildErrorRateChart(
 export function buildOperationBarChart(
   operations: GenAiOperationBreakdown[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const sorted = [...operations].sort((a, b) => b.span_count - a.span_count);
   return {
@@ -379,6 +395,7 @@ export function buildOperationBarChart(
 export function buildSpanDurationBar(
   spans: GenAiSpanRecord[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const sorted = [...spans].sort((a, b) => b.duration_ms - a.duration_ms);
   const labels = sorted.map(
@@ -439,11 +456,12 @@ export function buildSpanDurationBar(
 export function buildToolStackChart(
   series: ToolTimeBucket[],
 ): ChartConfiguration {
+  const PALETTE = palette();
   const theme = getChartTheme();
   const tools = Array.from(
     new Set(series.map((s) => s.tool_name ?? "unknown")),
   );
-  const palette = [
+  const fills = [
     PALETTE.primarySoft,
     PALETTE.secondarySoft,
     PALETTE.tertiarySoft,
@@ -468,7 +486,7 @@ export function buildToolStackChart(
   const datasets = tools.map((tool, i) => ({
     label: tool,
     data: sortedKeys.map((k) => byBucket.get(k)?.get(tool) ?? 0),
-    backgroundColor: palette[i % palette.length],
+    backgroundColor: fills[i % fills.length],
     borderColor: borders[i % borders.length],
     borderWidth: 1,
     stack: "tools",

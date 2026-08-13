@@ -2,9 +2,11 @@
   import logo from "$lib/images/opsml_word.webp";
   import { page } from "$app/state";
   import { goto } from "$app/navigation";
-  import { KeySquare, Sun, Moon, Monitor, FlaskConical } from 'lucide-svelte';
+  import { KeySquare, Sun, Moon, Monitor, FlaskConical, Palette } from 'lucide-svelte';
   import UserDropdown from "../user/UserDropdown.svelte";
+  import WyrdMark from "./WyrdMark.svelte";
   import { themeStore } from "$lib/components/settings/theme.svelte";
+  import { brandStore } from "$lib/components/settings/brand.svelte";
   import { dev } from "$app/environment";
   import { devMockStore } from "$lib/components/settings/mockMode.svelte";
 
@@ -37,12 +39,19 @@
     <div class="hidden md:block">
       <div class="flex items-center justify-start gap-4">
         <a href="/opsml/home" class="items-center">
-          <div class="w-[120px] h-10">
-            <img
-              src={logo}
-              class="h-10 w-[120px] object-contain"
-              alt="Opsml Logo"
-            />
+          <div class="w-[120px] h-10 flex items-center">
+            {#if brandStore.brand === 'wyrd'}
+              <span class="flex items-center gap-2">
+                <WyrdMark size={24} />
+                <span class="wyrd-wordmark text-2xl font-semibold leading-none">wyrd</span>
+              </span>
+            {:else}
+              <img
+                src={logo}
+                class="h-10 w-[120px] object-contain"
+                alt="Opsml Logo"
+              />
+            {/if}
           </div>
         </a>
 
@@ -66,6 +75,15 @@
         class="m800:hidden flex gap-2 items-center justify-center rounded-base border-2 border-black shadow p-2 shadow-hover bg-surface-50 w-9 h-9 text-black"
       >
         <ThemeIcon size={18} />
+      </button>
+
+      <button
+        aria-label={brandStore.brand === 'wyrd' ? 'Switch to OpsML branding' : 'Switch to Wyrd branding'}
+        title={brandStore.brand === 'wyrd' ? 'Brand: Wyrd' : 'Brand: OpsML'}
+        onclick={() => brandStore.toggle()}
+        class="m800:hidden flex gap-2 items-center justify-center rounded-base border-2 border-black shadow p-2 shadow-hover bg-surface-50 w-9 h-9 text-black"
+      >
+        <Palette size={18} />
       </button>
 
       {#if dev}

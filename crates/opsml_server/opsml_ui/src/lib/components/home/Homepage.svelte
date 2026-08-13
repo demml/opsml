@@ -4,6 +4,7 @@
   import { FlaskConical, Table, BrainCircuit, NotebookText, ExternalLink, BookOpen, Menu, Activity} from 'lucide-svelte';
   import { goto } from "$app/navigation";
 
+  import { brandStore } from "$lib/components/settings/brand.svelte";
   let { cards, stats } = $props<{
      cards: RecentCards;
      stats: HomePageStats;
@@ -53,7 +54,7 @@
     <div class="flex items-center gap-4 mb-6">
       <div>
         <h1 class="text-3xl font-bold mb-3">
-          <span class="bg-primary-500 inline-block px-3 py-1 py-2 text-white border-4 border-black shadow text-3xl sm:text-4xl md:text-5xl">OpsML Dashboard</span>
+          <span class="bg-primary-500 inline-block px-3 py-1 py-2 text-white border-4 border-black shadow text-3xl sm:text-4xl md:text-5xl">{brandStore.productName} Dashboard</span>
         </h1>
         <p class="text-gray-600">
           Monitor your ML workflows and explore your registries

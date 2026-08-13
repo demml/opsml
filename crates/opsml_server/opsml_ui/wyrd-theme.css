@@ -1,0 +1,987 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Wyrd Theme — Light (paper / ink / blue) + Dark (editorial near-black)
+
+   Palette source, verbatim and exclusive:
+     .dev/assets/bohmian/bohmian-brand-mockups-v4.html
+
+     --ink:#101014  --paper:#f2f0ea  --paper-2:#eceadf  --white:#ffffff
+     --dk-bg:#0b0c12  --dk-surface:#12141c  --dk-line:#252838
+     --dk-text:#e6e4da  --dk-muted:#84879a
+     --blue:#2745e8  --blue-dk:#7a8cff  --blue-soft:#e9edfd  --blue-soft-dk:#1a2040
+     --lime:#c5f23c  --lime-ink:#101014
+     --client-bar:#8aa829  --server-bar:#ec8b14  --control-bar:#2f6f9e
+     --ok:#2f9e44  --warn:#ec8b14  --danger:#d2402a   --r:5px
+
+   Wyrd is the blue layer ("the record — observes + governs"). Lime is the
+   sibling product's colour and is used as a sparing accent — a signal, never
+   a default text colour or a background wash.
+
+   Ramps keep OpsML's lightness curve and retarget hue/chroma, so every
+   `bg-primary-500`-style class keeps the contrast relationship it was built
+   against. The brand blue #2745e8 is oklch(49.16% …) — darker than OpsML's
+   primary-800 — so it is anchored at step 700, not 500. Anchoring it at 500
+   would make every primary button unreadable. As a bonus, --shadow-primary
+   resolves through primary-700, giving the blue hard shadow the mockup uses.
+
+   Everything here is scoped to [data-theme='wyrd'] and is therefore inert
+   against opsml-theme.css. Deleting this file plus its @import in app.css
+   removes the brand entirely.
+
+   No @supports sRGB fallback block (cf. opsml-theme.css:1231) — Safari <15.4
+   is not an evaluation target for this mock.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Light ─── */
+[data-theme='wyrd'].theme-light,
+[data-theme='wyrd']:not(.theme-dark) {
+	--text-scaling: 1.067;
+	--base-font-color: 16 16 20;          /* --ink #101014 */
+	--base-font-color-dark: 255 255 255;
+	--base-font-family: inherit;
+	--base-font-size: inherit;
+	--base-line-height: inherit;
+	--base-font-weight: 500;
+	--base-font-style: inherit;
+	--base-letter-spacing: 0em;
+	--heading-font-color: inherit;
+	--heading-font-color-dark: inherit;
+	--heading-font-family: inherit;
+	--heading-font-weight: 700;
+	--heading-font-style: normal;
+	--heading-letter-spacing: inherit;
+	--anchor-font-color: var(--color-primary-700);
+	--anchor-font-color-dark: var(--color-primary-700);
+	--anchor-font-family: inherit;
+	--anchor-font-size: inherit;
+	--anchor-line-height: inherit;
+	--anchor-font-weight: inherit;
+	--anchor-font-style: inherit;
+	--anchor-letter-spacing: inherit;
+	--anchor-text-decoration: none;
+	--anchor-text-decoration-hover: underline;
+	--anchor-text-decoration-active: none;
+	--anchor-text-decoration-focus: none;
+	--spacing: 0.25rem;
+	--radius-base: 5px;                   /* mockup --r:5px */
+	--radius-container: 0.75rem;
+	--default-border-width: 1px;
+	--default-divide-width: 1px;
+	--default-ring-width: 1px;
+	--body-background-color: var(--color-surface-50);
+	--body-background-color-dark: var(--color-surface-950);
+
+	/* Typography — mockup faces */
+	--font-sans: 'Archivo Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	--font-heading: 'Space Grotesk Variable', system-ui, sans-serif;
+
+	/* Wordmark. The navbar sits on primary-700 (#2745e8), so the prongs go
+	   paper-white there and the spine stays lime. */
+	--wyrd-mark-prong: #f2f0ea;
+	--wyrd-mark-spine: #c5f23c;
+
+	/* Brutalist ink — #101014, not pure black. That warmth is the palette. */
+	--border: #101014;
+	--text: #101014;
+	--ring: #101014;
+	--mtext: #101014;
+	--ring-offset: #ffffff;
+
+	--color-primary-50: oklch(98.50% 0.007 267.10deg);
+	--color-primary-100: oklch(93.08% 0.0329 267.10deg);
+	--color-primary-200: oklch(85.86% 0.0691 267.10deg);
+	--color-primary-300: oklch(78.64% 0.1075 267.10deg);
+	--color-primary-400: oklch(70.82% 0.1515 267.10deg);
+	--color-primary-500: oklch(63.60% 0.1943 267.10deg);
+	--color-primary-600: oklch(55.78% 0.2262 267.10deg);
+	--color-primary-700: oklch(49.16% 0.2442 267.10deg);
+	--color-primary-800: oklch(38.87% 0.2311 267.10deg);
+	--color-primary-900: oklch(31.15% 0.2096 267.10deg);
+	--color-primary-950: oklch(26.00% 0.175 267.10deg);
+	--color-primary-contrast-dark: var(--color-primary-950);
+	--color-primary-contrast-light: var(--color-primary-50);
+	--color-primary-contrast-50: var(--color-primary-contrast-dark);
+	--color-primary-contrast-100: var(--color-primary-contrast-dark);
+	--color-primary-contrast-200: var(--color-primary-contrast-dark);
+	--color-primary-contrast-300: var(--color-primary-contrast-dark);
+	--color-primary-contrast-400: var(--color-primary-contrast-dark);
+	--color-primary-contrast-500: var(--color-primary-contrast-light);
+	--color-primary-contrast-600: var(--color-primary-contrast-light);
+	--color-primary-contrast-700: var(--color-primary-contrast-light);
+	--color-primary-contrast-800: var(--color-primary-contrast-light);
+	--color-primary-contrast-900: var(--color-primary-contrast-light);
+	--color-primary-contrast-950: var(--color-primary-contrast-light);
+	--color-secondary-50: oklch(98.00% 0.0528 123.00deg);
+	--color-secondary-100: oklch(95.78% 0.1217 123.00deg);
+	--color-secondary-200: oklch(92.82% 0.1822 123.00deg);
+	--color-secondary-300: oklch(89.86% 0.2021 123.00deg);
+	--color-secondary-400: oklch(79.02% 0.1805 123.00deg);
+	--color-secondary-500: oklch(69.02% 0.1606 123.00deg);
+	--color-secondary-600: oklch(58.18% 0.139 123.00deg);
+	--color-secondary-700: oklch(49.01% 0.1202 123.00deg);
+	--color-secondary-800: oklch(42.34% 0.1039 123.00deg);
+	--color-secondary-900: oklch(37.34% 0.0916 123.00deg);
+	--color-secondary-950: oklch(34.00% 0.0834 123.00deg);
+	--color-secondary-contrast-dark: var(--color-secondary-950);
+	--color-secondary-contrast-light: var(--color-secondary-50);
+	--color-secondary-contrast-50: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-100: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-200: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-300: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-400: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-500: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-600: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-700: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-800: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-900: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-950: var(--color-secondary-contrast-light);
+	--color-tertiary-50: oklch(98.50% 0.0077 243.66deg);
+	--color-tertiary-100: oklch(92.63% 0.0384 243.66deg);
+	--color-tertiary-200: oklch(84.81% 0.0605 243.66deg);
+	--color-tertiary-300: oklch(76.99% 0.0697 243.66deg);
+	--color-tertiary-400: oklch(68.51% 0.0797 243.66deg);
+	--color-tertiary-500: oklch(60.69% 0.0889 243.66deg);
+	--color-tertiary-600: oklch(52.22% 0.0988 243.66deg);
+	--color-tertiary-700: oklch(43.03% 0.0904 243.66deg);
+	--color-tertiary-800: oklch(36.35% 0.0843 243.66deg);
+	--color-tertiary-900: oklch(31.34% 0.0768 243.66deg);
+	--color-tertiary-950: oklch(28.00% 0.0686 243.66deg);
+	--color-tertiary-contrast-dark: var(--color-tertiary-950);
+	--color-tertiary-contrast-light: var(--color-tertiary-50);
+	--color-tertiary-contrast-50: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-100: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-200: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-300: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-400: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-500: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-600: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-700: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-800: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-900: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-950: var(--color-tertiary-contrast-light);
+	--color-success-50: oklch(98.00% 0.0332 146.43deg);
+	--color-success-100: oklch(93.40% 0.0844 146.43deg);
+	--color-success-200: oklch(87.27% 0.0995 146.43deg);
+	--color-success-300: oklch(81.14% 0.1146 146.43deg);
+	--color-success-400: oklch(74.49% 0.1309 146.43deg);
+	--color-success-500: oklch(68.36% 0.146 146.43deg);
+	--color-success-600: oklch(61.72% 0.1624 146.43deg);
+	--color-success-700: oklch(50.44% 0.1485 146.43deg);
+	--color-success-800: oklch(42.25% 0.1276 146.43deg);
+	--color-success-900: oklch(36.10% 0.109 146.43deg);
+	--color-success-950: oklch(32.00% 0.0966 146.43deg);
+	--color-success-contrast-dark: var(--color-success-950);
+	--color-success-contrast-light: var(--color-success-50);
+	--color-success-contrast-50: var(--color-success-contrast-dark);
+	--color-success-contrast-100: var(--color-success-contrast-dark);
+	--color-success-contrast-200: var(--color-success-contrast-dark);
+	--color-success-contrast-300: var(--color-success-contrast-dark);
+	--color-success-contrast-400: var(--color-success-contrast-dark);
+	--color-success-contrast-500: var(--color-success-contrast-dark);
+	--color-success-contrast-600: var(--color-success-contrast-dark);
+	--color-success-contrast-700: var(--color-success-contrast-dark);
+	--color-success-contrast-800: var(--color-success-contrast-light);
+	--color-success-contrast-900: var(--color-success-contrast-light);
+	--color-success-contrast-950: var(--color-success-contrast-light);
+	--color-warning-50: oklch(98.50% 0.0095 62.29deg);
+	--color-warning-100: oklch(95.20% 0.0309 62.29deg);
+	--color-warning-200: oklch(90.80% 0.0611 62.29deg);
+	--color-warning-300: oklch(86.40% 0.0934 62.29deg);
+	--color-warning-400: oklch(81.63% 0.1306 62.29deg);
+	--color-warning-500: oklch(77.23% 0.1457 62.29deg);
+	--color-warning-600: oklch(72.47% 0.162 62.29deg);
+	--color-warning-700: oklch(58.63% 0.1346 62.29deg);
+	--color-warning-800: oklch(48.57% 0.1115 62.29deg);
+	--color-warning-900: oklch(41.03% 0.0942 62.29deg);
+	--color-warning-950: oklch(36.00% 0.0827 62.29deg);
+	--color-warning-contrast-dark: var(--color-warning-950);
+	--color-warning-contrast-light: var(--color-warning-50);
+	--color-warning-contrast-50: var(--color-warning-contrast-dark);
+	--color-warning-contrast-100: var(--color-warning-contrast-dark);
+	--color-warning-contrast-200: var(--color-warning-contrast-dark);
+	--color-warning-contrast-300: var(--color-warning-contrast-dark);
+	--color-warning-contrast-400: var(--color-warning-contrast-dark);
+	--color-warning-contrast-500: var(--color-warning-contrast-dark);
+	--color-warning-contrast-600: var(--color-warning-contrast-dark);
+	--color-warning-contrast-700: var(--color-warning-contrast-dark);
+	--color-warning-contrast-800: var(--color-warning-contrast-light);
+	--color-warning-contrast-900: var(--color-warning-contrast-light);
+	--color-warning-contrast-950: var(--color-warning-contrast-light);
+	--color-error-50: oklch(97.50% 0.0123 31.49deg);
+	--color-error-100: oklch(92.51% 0.0385 31.49deg);
+	--color-error-200: oklch(85.85% 0.0771 31.49deg);
+	--color-error-300: oklch(79.20% 0.1209 31.49deg);
+	--color-error-400: oklch(71.99% 0.1503 31.49deg);
+	--color-error-500: oklch(65.33% 0.1676 31.49deg);
+	--color-error-600: oklch(58.12% 0.1864 31.49deg);
+	--color-error-700: oklch(47.45% 0.1705 31.49deg);
+	--color-error-800: oklch(39.70% 0.1526 31.49deg);
+	--color-error-900: oklch(33.88% 0.1303 31.49deg);
+	--color-error-950: oklch(30.00% 0.1154 31.49deg);
+	--color-error-contrast-dark: var(--color-error-950);
+	--color-error-contrast-light: var(--color-error-50);
+	--color-error-contrast-50: var(--color-error-contrast-dark);
+	--color-error-contrast-100: var(--color-error-contrast-dark);
+	--color-error-contrast-200: var(--color-error-contrast-dark);
+	--color-error-contrast-300: var(--color-error-contrast-dark);
+	--color-error-contrast-400: var(--color-error-contrast-dark);
+	--color-error-contrast-500: var(--color-error-contrast-dark);
+	--color-error-contrast-600: var(--color-error-contrast-dark);
+	--color-error-contrast-700: var(--color-error-contrast-light);
+	--color-error-contrast-800: var(--color-error-contrast-light);
+	--color-error-contrast-900: var(--color-error-contrast-light);
+	--color-error-contrast-950: var(--color-error-contrast-light);
+	--color-surface-50: oklch(100.00% 0.0001 95.00deg);
+	--color-surface-100: oklch(98.60% 0.009 95.00deg);
+	--color-surface-200: oklch(96.90% 0.009 95.00deg);
+	--color-surface-300: oklch(95.50% 0.009 95.00deg);
+	--color-surface-400: oklch(94.50% 0.009 95.00deg);
+	--color-surface-500: oklch(93.56% 0.009 95.00deg);
+	--color-surface-600: oklch(86.00% 0.009 95.00deg);
+	--color-surface-700: oklch(78.00% 0.009 95.00deg);
+	--color-surface-800: oklch(70.00% 0.009 95.00deg);
+	--color-surface-900: oklch(62.00% 0.009 95.00deg);
+	--color-surface-950: oklch(54.00% 0.009 95.00deg);
+	--color-surface-contrast-dark: var(--color-surface-950);
+	--color-surface-contrast-light: var(--color-surface-50);
+	--color-surface-contrast-50: var(--color-surface-contrast-dark);
+	--color-surface-contrast-100: var(--color-surface-contrast-dark);
+	--color-surface-contrast-200: var(--color-surface-contrast-dark);
+	--color-surface-contrast-300: var(--color-surface-contrast-dark);
+	--color-surface-contrast-400: var(--color-surface-contrast-dark);
+	--color-surface-contrast-500: var(--color-surface-contrast-dark);
+	--color-surface-contrast-600: var(--color-surface-contrast-dark);
+	--color-surface-contrast-700: var(--color-surface-contrast-dark);
+	--color-surface-contrast-800: var(--color-surface-contrast-dark);
+	--color-surface-contrast-900: var(--color-surface-contrast-dark);
+	--color-surface-contrast-950: var(--color-surface-contrast-light);
+
+
+	/* Grid background — the page is paper, cards are white */
+	--grid-bg: #f2f0ea;
+	--grid-line: #dedbcf;
+	--grid-alt-bg: #eceadf;
+
+	/* Charts — series read blue / lime-olive / steel / lime / amber / red */
+	--chart-text-color: rgb(16, 16, 20);
+	--chart-grid-color: rgba(16, 16, 20, 0.1);
+	--chart-axis-color: rgb(16, 16, 20);
+	--chart-tooltip-bg: rgba(255, 255, 255, 1);
+	--chart-tooltip-border: rgb(16, 16, 20);
+	--chart-tooltip-text: rgb(16, 16, 20);
+	--chart-series-1: rgba(39, 69, 232, 1);
+	--chart-series-2: rgba(138, 168, 41, 1);
+	--chart-series-3: rgba(47, 111, 158, 1);
+	--chart-series-4: rgba(197, 242, 60, 1);
+	--chart-series-5: rgba(236, 139, 20, 1);
+	--chart-series-6: rgba(210, 64, 42, 1);
+	--chart-trace-success: rgba(47, 158, 68, 1);
+	--chart-trace-error: rgba(210, 64, 42, 1);
+	--chart-zoom-border: rgb(39, 69, 232);
+	--chart-zoom-bg: rgba(39, 69, 232, 0.3);
+
+	/* Retro gradient stops — muted toward the brand, no neon */
+	--retro-primary-from: oklch(88% 0.10 267deg);
+	--retro-primary-mid: oklch(78% 0.16 267deg);
+	--retro-primary-to: oklch(64% 0.22 267deg);
+	--retro-secondary-from: oklch(95% 0.12 123deg);
+	--retro-secondary-mid: oklch(90% 0.19 123deg);
+	--retro-secondary-to: oklch(84% 0.21 123deg);
+	--retro-tertiary-from: oklch(92% 0.05 244deg);
+	--retro-tertiary-mid: oklch(80% 0.08 244deg);
+	--retro-tertiary-to: oklch(66% 0.10 244deg);
+	--retro-success-from: oklch(93% 0.10 146deg);
+	--retro-success-mid: oklch(80% 0.14 146deg);
+	--retro-success-to: oklch(68% 0.16 146deg);
+	--retro-warning-from: oklch(95% 0.07 62deg);
+	--retro-warning-mid: oklch(85% 0.12 62deg);
+	--retro-warning-to: oklch(75% 0.16 62deg);
+	--retro-error-base: oklch(96% 0.02 31deg);
+	--retro-error-from: oklch(92% 0.06 31deg);
+	--retro-error-mid: oklch(76% 0.14 31deg);
+	--retro-error-to: oklch(62% 0.19 31deg);
+	--retro-orange-from: oklch(96% 0.02 62deg);
+	--retro-orange-to: oklch(72% 0.16 62deg);
+	--neo-glow-color: oklch(49% 0.24 267deg / 0.35);
+}
+
+/* ─── Dark ───
+   Editorial, not CRT. Surfaces are the mockup's #12141c cards on a #0b0c12
+   page, hairlines at #252838, body text #e6e4da. Ramps are INVERTED to match
+   opsml-theme.css's dark convention (low step = dark fill, high step = bright
+   text) — components depend on that inversion. Surface keeps OpsML dark's
+   deliberately non-monotonic ordering: 300 is the elevated surface, 50 is the
+   card fill, 950 is the page. */
+[data-theme='wyrd'].theme-dark {
+	--text-scaling: 1.067;
+	--base-font-color: 230 228 218;       /* --dk-text #e6e4da */
+	--base-font-color-dark: 230 228 218;
+	--base-font-family: inherit;
+	--base-font-size: inherit;
+	--base-line-height: inherit;
+	--base-font-weight: 500;
+	--base-font-style: inherit;
+	--base-letter-spacing: 0em;
+	--heading-font-color: inherit;
+	--heading-font-color-dark: inherit;
+	--heading-font-family: inherit;
+	--heading-font-weight: 700;
+	--heading-font-style: normal;
+	--heading-letter-spacing: inherit;
+	--anchor-font-color: var(--color-primary-700);
+	--anchor-font-color-dark: var(--color-primary-700);
+	--anchor-font-family: inherit;
+	--anchor-font-size: inherit;
+	--anchor-line-height: inherit;
+	--anchor-font-weight: inherit;
+	--anchor-font-style: inherit;
+	--anchor-letter-spacing: inherit;
+	--anchor-text-decoration: none;
+	--anchor-text-decoration-hover: underline;
+	--anchor-text-decoration-active: none;
+	--anchor-text-decoration-focus: none;
+	--spacing: 0.25rem;
+	--radius-base: 5px;
+	--radius-container: 0.75rem;
+	--default-border-width: 1px;
+	--default-divide-width: 1px;
+	--default-ring-width: 1px;
+	--body-background-color: var(--color-surface-950);
+	--body-background-color-dark: var(--color-surface-950);
+
+	/* Typography — body stays Archivo in dark. opsml-theme.css:890 forces the
+	   whole document to monospace in dark, but that rule is opsml-scoped and
+	   cannot match here. */
+	--font-sans: 'Archivo Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	--font-heading: 'Space Grotesk Variable', system-ui, sans-serif;
+
+	/* Bridge vars — every override rule below reads these, so retuning dark
+	   mode is a one-line edit here rather than a find-replace. */
+	--w-bg: #0b0c12;
+	--w-surface: #12141c;
+	--w-surface-2: #171a24;
+	--w-line: #252838;
+	--w-line-soft: #1b1e2a;
+	--w-text: #e6e4da;
+	--w-muted: #84879a;
+	--w-dim: #5f6273;
+	--w-blue: #7a8cff;
+	--w-blue-soft: #1a2040;
+	--w-lime: #c5f23c;
+	--w-ok: #4cb85e;
+	--w-warn: #f0a44a;
+	--w-danger: #e46a55;
+
+	--wyrd-mark-prong: #7a8cff;
+	--wyrd-mark-spine: #c5f23c;
+
+	/* Ink + elevation.
+	   Note: redefining --shadow / --shadow-primary here would do nothing.
+	   Tailwind v4 inlines the @theme value into the .shadow utility at build
+	   time, so only the vars *inside* it (--border, --color-primary-700,
+	   --box-shadow-*) are still live at runtime. Setting --border to #252838
+	   is therefore what actually softens the offsets — they become a low
+	   contrast edge on #0b0c12 rather than a hard black bar, while keeping
+	   the translate-on-hover affordance that .shadow-hover depends on.
+	   The neon-blue shadow-primary is toned down explicitly further below. */
+	--border: #252838;
+	--text: #e6e4da;
+	--ring: #252838;
+	--mtext: #e6e4da;
+	--ring-offset: #0b0c12;
+
+	--color-primary-50: oklch(15.00% 0.0763 274.31deg);
+	--color-primary-100: oklch(20.81% 0.0865 274.31deg);
+	--color-primary-200: oklch(28.56% 0.1001 274.31deg);
+	--color-primary-300: oklch(36.31% 0.1138 274.31deg);
+	--color-primary-400: oklch(44.71% 0.1286 274.31deg);
+	--color-primary-500: oklch(52.46% 0.1422 274.31deg);
+	--color-primary-600: oklch(60.86% 0.157 274.31deg);
+	--color-primary-700: oklch(67.96% 0.1695 274.31deg);
+	--color-primary-800: oklch(78.64% 0.1083 274.31deg);
+	--color-primary-900: oklch(86.66% 0.0655 274.31deg);
+	--color-primary-950: oklch(92.00% 0.0385 274.31deg);
+	--color-primary-contrast-dark: var(--color-primary-950);
+	--color-primary-contrast-light: var(--color-primary-50);
+	--color-primary-contrast-50: var(--color-primary-contrast-dark);
+	--color-primary-contrast-100: var(--color-primary-contrast-dark);
+	--color-primary-contrast-200: var(--color-primary-contrast-dark);
+	--color-primary-contrast-300: var(--color-primary-contrast-dark);
+	--color-primary-contrast-400: var(--color-primary-contrast-dark);
+	--color-primary-contrast-500: var(--color-primary-contrast-dark);
+	--color-primary-contrast-600: var(--color-primary-contrast-light);
+	--color-primary-contrast-700: var(--color-primary-contrast-light);
+	--color-primary-contrast-800: var(--color-primary-contrast-light);
+	--color-primary-contrast-900: var(--color-primary-contrast-light);
+	--color-primary-contrast-950: var(--color-primary-contrast-light);
+	--color-secondary-50: oklch(16.00% 0.0394 123.00deg);
+	--color-secondary-100: oklch(24.11% 0.0592 123.00deg);
+	--color-secondary-200: oklch(34.92% 0.0857 123.00deg);
+	--color-secondary-300: oklch(45.72% 0.1122 123.00deg);
+	--color-secondary-400: oklch(57.43% 0.1409 123.00deg);
+	--color-secondary-500: oklch(68.24% 0.1674 123.00deg);
+	--color-secondary-600: oklch(79.95% 0.1872 123.00deg);
+	--color-secondary-700: oklch(89.86% 0.2021 123.00deg);
+	--color-secondary-800: oklch(92.15% 0.1912 123.00deg);
+	--color-secondary-900: oklch(93.86% 0.1831 123.00deg);
+	--color-secondary-950: oklch(95.00% 0.1495 123.00deg);
+	--color-secondary-contrast-dark: var(--color-secondary-950);
+	--color-secondary-contrast-light: var(--color-secondary-50);
+	--color-secondary-contrast-50: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-100: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-200: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-300: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-400: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-500: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-600: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-700: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-800: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-900: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-950: var(--color-secondary-contrast-light);
+	--color-tertiary-50: oklch(15.00% 0.0367 243.40deg);
+	--color-tertiary-100: oklch(20.78% 0.0499 243.40deg);
+	--color-tertiary-200: oklch(28.49% 0.0578 243.40deg);
+	--color-tertiary-300: oklch(36.19% 0.0656 243.40deg);
+	--color-tertiary-400: oklch(44.54% 0.0742 243.40deg);
+	--color-tertiary-500: oklch(52.25% 0.082 243.40deg);
+	--color-tertiary-600: oklch(60.60% 0.0906 243.40deg);
+	--color-tertiary-700: oklch(67.66% 0.0978 243.40deg);
+	--color-tertiary-800: oklch(77.59% 0.0925 243.40deg);
+	--color-tertiary-900: oklch(85.04% 0.0805 243.40deg);
+	--color-tertiary-950: oklch(90.00% 0.0528 243.40deg);
+	--color-tertiary-contrast-dark: var(--color-tertiary-950);
+	--color-tertiary-contrast-light: var(--color-tertiary-50);
+	--color-tertiary-contrast-50: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-100: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-200: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-300: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-400: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-500: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-600: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-700: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-800: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-900: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-950: var(--color-tertiary-contrast-light);
+	--color-success-50: oklch(15.00% 0.0449 146.83deg);
+	--color-success-100: oklch(21.02% 0.0628 146.83deg);
+	--color-success-200: oklch(29.05% 0.0868 146.83deg);
+	--color-success-300: oklch(37.07% 0.1087 146.83deg);
+	--color-success-400: oklch(45.77% 0.1228 146.83deg);
+	--color-success-500: oklch(53.80% 0.1358 146.83deg);
+	--color-success-600: oklch(62.49% 0.15 146.83deg);
+	--color-success-700: oklch(69.85% 0.1619 146.83deg);
+	--color-success-800: oklch(79.69% 0.1532 146.83deg);
+	--color-success-900: oklch(87.08% 0.1467 146.83deg);
+	--color-success-950: oklch(92.00% 0.1424 146.83deg);
+	--color-success-contrast-dark: var(--color-success-950);
+	--color-success-contrast-light: var(--color-success-50);
+	--color-success-contrast-50: var(--color-success-contrast-dark);
+	--color-success-contrast-100: var(--color-success-contrast-dark);
+	--color-success-contrast-200: var(--color-success-contrast-dark);
+	--color-success-contrast-300: var(--color-success-contrast-dark);
+	--color-success-contrast-400: var(--color-success-contrast-dark);
+	--color-success-contrast-500: var(--color-success-contrast-dark);
+	--color-success-contrast-600: var(--color-success-contrast-light);
+	--color-success-contrast-700: var(--color-success-contrast-light);
+	--color-success-contrast-800: var(--color-success-contrast-light);
+	--color-success-contrast-900: var(--color-success-contrast-light);
+	--color-success-contrast-950: var(--color-success-contrast-light);
+	--color-warning-50: oklch(16.00% 0.0353 67.64deg);
+	--color-warning-100: oklch(22.77% 0.0501 67.64deg);
+	--color-warning-200: oklch(31.80% 0.07 67.64deg);
+	--color-warning-300: oklch(40.83% 0.0898 67.64deg);
+	--color-warning-400: oklch(50.61% 0.1044 67.64deg);
+	--color-warning-500: oklch(59.64% 0.1154 67.64deg);
+	--color-warning-600: oklch(69.42% 0.1274 67.64deg);
+	--color-warning-700: oklch(77.69% 0.1376 67.64deg);
+	--color-warning-800: oklch(84.94% 0.1133 67.64deg);
+	--color-warning-900: oklch(90.38% 0.0697 67.64deg);
+	--color-warning-950: oklch(94.00% 0.0424 67.64deg);
+	--color-warning-contrast-dark: var(--color-warning-950);
+	--color-warning-contrast-light: var(--color-warning-50);
+	--color-warning-contrast-50: var(--color-warning-contrast-dark);
+	--color-warning-contrast-100: var(--color-warning-contrast-dark);
+	--color-warning-contrast-200: var(--color-warning-contrast-dark);
+	--color-warning-contrast-300: var(--color-warning-contrast-dark);
+	--color-warning-contrast-400: var(--color-warning-contrast-dark);
+	--color-warning-contrast-500: var(--color-warning-contrast-dark);
+	--color-warning-contrast-600: var(--color-warning-contrast-light);
+	--color-warning-contrast-700: var(--color-warning-contrast-light);
+	--color-warning-contrast-800: var(--color-warning-contrast-light);
+	--color-warning-contrast-900: var(--color-warning-contrast-light);
+	--color-warning-contrast-950: var(--color-warning-contrast-light);
+	--color-error-50: oklch(15.00% 0.0578 31.50deg);
+	--color-error-100: oklch(20.68% 0.0796 31.50deg);
+	--color-error-200: oklch(28.25% 0.0924 31.50deg);
+	--color-error-300: oklch(35.82% 0.105 31.50deg);
+	--color-error-400: oklch(44.03% 0.1186 31.50deg);
+	--color-error-500: oklch(51.60% 0.1312 31.50deg);
+	--color-error-600: oklch(59.80% 0.1448 31.50deg);
+	--color-error-700: oklch(66.74% 0.1564 31.50deg);
+	--color-error-800: oklch(77.97% 0.1297 31.50deg);
+	--color-error-900: oklch(86.39% 0.0739 31.50deg);
+	--color-error-950: oklch(92.00% 0.0413 31.50deg);
+	--color-error-contrast-dark: var(--color-error-950);
+	--color-error-contrast-light: var(--color-error-50);
+	--color-error-contrast-50: var(--color-error-contrast-dark);
+	--color-error-contrast-100: var(--color-error-contrast-dark);
+	--color-error-contrast-200: var(--color-error-contrast-dark);
+	--color-error-contrast-300: var(--color-error-contrast-dark);
+	--color-error-contrast-400: var(--color-error-contrast-dark);
+	--color-error-contrast-500: var(--color-error-contrast-dark);
+	--color-error-contrast-600: var(--color-error-contrast-light);
+	--color-error-contrast-700: var(--color-error-contrast-light);
+	--color-error-contrast-800: var(--color-error-contrast-light);
+	--color-error-contrast-900: var(--color-error-contrast-light);
+	--color-error-contrast-950: var(--color-error-contrast-light);
+	--color-surface-50: oklch(19.30% 0.014 275.00deg);
+	--color-surface-100: oklch(18.20% 0.014 275.00deg);
+	--color-surface-200: oklch(16.90% 0.014 275.00deg);
+	--color-surface-300: oklch(23.50% 0.014 275.00deg);
+	--color-surface-400: oklch(16.40% 0.014 275.00deg);
+	--color-surface-500: oklch(16.20% 0.014 275.00deg);
+	--color-surface-600: oklch(16.00% 0.014 275.00deg);
+	--color-surface-700: oklch(15.90% 0.014 275.00deg);
+	--color-surface-800: oklch(15.80% 0.014 275.00deg);
+	--color-surface-900: oklch(15.70% 0.014 275.00deg);
+	--color-surface-950: oklch(15.62% 0.014 275.00deg);
+	--color-surface-contrast-dark: var(--color-surface-950);
+	--color-surface-contrast-light: var(--color-surface-50);
+	--color-surface-contrast-50: var(--color-surface-contrast-dark);
+	--color-surface-contrast-100: var(--color-surface-contrast-dark);
+	--color-surface-contrast-200: var(--color-surface-contrast-dark);
+	--color-surface-contrast-300: var(--color-surface-contrast-dark);
+	--color-surface-contrast-400: var(--color-surface-contrast-dark);
+	--color-surface-contrast-500: var(--color-surface-contrast-dark);
+	--color-surface-contrast-600: var(--color-surface-contrast-dark);
+	--color-surface-contrast-700: var(--color-surface-contrast-dark);
+	--color-surface-contrast-800: var(--color-surface-contrast-dark);
+	--color-surface-contrast-900: var(--color-surface-contrast-dark);
+	--color-surface-contrast-950: var(--color-surface-contrast-light);
+
+	/* Grid background */
+	--grid-bg: #0b0c12;
+	--grid-line: rgba(122, 140, 255, 0.06);
+	--grid-alt-bg: #0e1017;
+
+	/* Charts */
+	--chart-text-color: rgb(230, 228, 218);
+	--chart-grid-color: rgba(230, 228, 218, 0.08);
+	--chart-axis-color: rgba(230, 228, 218, 0.55);
+	--chart-tooltip-bg: rgba(18, 20, 28, 1);
+	--chart-tooltip-border: rgb(37, 40, 56);
+	--chart-tooltip-text: rgb(230, 228, 218);
+	--chart-series-1: rgba(122, 140, 255, 1);
+	--chart-series-2: rgba(168, 199, 74, 1);
+	--chart-series-3: rgba(95, 158, 207, 1);
+	--chart-series-4: rgba(197, 242, 60, 1);
+	--chart-series-5: rgba(240, 164, 74, 1);
+	--chart-series-6: rgba(228, 106, 85, 1);
+	--chart-trace-success: rgba(76, 184, 94, 1);
+	--chart-trace-error: rgba(228, 106, 85, 1);
+	--chart-zoom-border: rgb(122, 140, 255);
+	--chart-zoom-bg: rgba(122, 140, 255, 0.25);
+
+	--retro-primary-from: oklch(34% 0.10 267deg);
+	--retro-primary-mid: oklch(44% 0.14 267deg);
+	--retro-primary-to: oklch(56% 0.17 267deg);
+	--retro-secondary-from: oklch(34% 0.09 123deg);
+	--retro-secondary-mid: oklch(48% 0.14 123deg);
+	--retro-secondary-to: oklch(62% 0.17 123deg);
+	--retro-tertiary-from: oklch(32% 0.05 244deg);
+	--retro-tertiary-mid: oklch(46% 0.07 244deg);
+	--retro-tertiary-to: oklch(58% 0.09 244deg);
+	--retro-success-from: oklch(32% 0.08 147deg);
+	--retro-success-mid: oklch(48% 0.12 147deg);
+	--retro-success-to: oklch(62% 0.15 147deg);
+	--retro-warning-from: oklch(36% 0.07 68deg);
+	--retro-warning-mid: oklch(52% 0.11 68deg);
+	--retro-warning-to: oklch(68% 0.13 68deg);
+	--retro-error-base: oklch(26% 0.05 31deg);
+	--retro-error-from: oklch(34% 0.08 31deg);
+	--retro-error-mid: oklch(48% 0.13 31deg);
+	--retro-error-to: oklch(60% 0.15 31deg);
+	--retro-orange-from: oklch(34% 0.06 62deg);
+	--retro-orange-to: oklch(64% 0.14 62deg);
+	--neo-glow-color: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Wyrd dark — Tailwind class overrides
+
+   Selector parity with opsml-theme.css:684-1226 is MANDATORY, not cosmetic.
+   Because every OpsML rule is [data-theme='opsml']-scoped, an unported
+   selector here does not fall back to something neutral — it falls back to
+   the raw Tailwind utility. `.text-black` would be literal #000 on a #0b0c12
+   page (invisible); `.bg-white` would be a blinding white card.
+
+   Values, unlike selectors, deliberately diverge. Wyrd dark is editorial, not
+   a phosphor CRT, so these OpsML rules are intentionally NOT ported:
+     · ::after scanline overlay        (opsml-theme.css:806)
+     · ::before vignette               (823)
+     · text-shadow phosphor bloom      (837) and its 11-selector kill list (841)
+     · global monospace body           (890)
+     · .neo-glow dark glow             (638)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Borders ─── */
+[data-theme='wyrd'].theme-dark .border-black\/10 { border-color: var(--w-line-soft); }
+[data-theme='wyrd'].theme-dark .border-gray-100,
+[data-theme='wyrd'].theme-dark .border-gray-200 { border-color: var(--w-line-soft); }
+[data-theme='wyrd'].theme-dark .border-gray-900 { border-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .border-r-black { border-right-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .border-4.border-black { border-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .border-primary-700,
+[data-theme='wyrd'].theme-dark .border-primary-800 { border-color: color-mix(in srgb, var(--w-blue) 45%, var(--w-line)); }
+[data-theme='wyrd'].theme-dark .border-retro-orange-900 { border-color: var(--w-warn); }
+
+/* ─── Text ─── */
+[data-theme='wyrd'].theme-dark .text-black { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .text-black\/80 { color: color-mix(in srgb, var(--w-text) 80%, transparent); }
+[data-theme='wyrd'].theme-dark .text-black\/70 { color: color-mix(in srgb, var(--w-text) 70%, transparent); }
+[data-theme='wyrd'].theme-dark .text-black\/60 { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark .text-black\/50 { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark .text-black\/40 { color: var(--w-dim); }
+[data-theme='wyrd'].theme-dark .text-white { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .text-gray-300,
+[data-theme='wyrd'].theme-dark .text-gray-400 { color: var(--w-dim); }
+[data-theme='wyrd'].theme-dark .text-gray-500,
+[data-theme='wyrd'].theme-dark .text-gray-600 { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark .text-gray-700,
+[data-theme='wyrd'].theme-dark .text-gray-800,
+[data-theme='wyrd'].theme-dark .text-gray-900 { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .text-slate-400,
+[data-theme='wyrd'].theme-dark .text-slate-500 { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark .text-slate-600,
+[data-theme='wyrd'].theme-dark .text-slate-700,
+[data-theme='wyrd'].theme-dark .text-slate-800,
+[data-theme='wyrd'].theme-dark .text-slate-900 { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .text-primary-800,
+[data-theme='wyrd'].theme-dark .text-primary-900,
+[data-theme='wyrd'].theme-dark .text-primary-950 { color: var(--w-blue); }
+[data-theme='wyrd'].theme-dark .text-secondary-300 { color: var(--w-lime); }
+[data-theme='wyrd'].theme-dark .text-retro-orange-900 { color: var(--w-warn); }
+
+/* ─── Backgrounds ─── */
+[data-theme='wyrd'].theme-dark .bg-white { background-color: var(--w-surface); }
+[data-theme='wyrd'].theme-dark .bg-white\/50 { background-color: color-mix(in srgb, var(--w-surface) 60%, transparent); }
+[data-theme='wyrd'].theme-dark .bg-black { background-color: var(--w-bg); }
+[data-theme='wyrd'].theme-dark .bg-slate-50,
+[data-theme='wyrd'].theme-dark .bg-slate-100 { background-color: var(--w-surface-2); }
+[data-theme='wyrd'].theme-dark .bg-slate-200,
+[data-theme='wyrd'].theme-dark .bg-slate-300 { background-color: var(--w-line-soft); }
+[data-theme='wyrd'].theme-dark .bg-slate-700,
+[data-theme='wyrd'].theme-dark .bg-slate-900 { background-color: var(--w-bg); }
+[data-theme='wyrd'].theme-dark .bg-gray-300,
+[data-theme='wyrd'].theme-dark .bg-gray-400 { background-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .bg-green-50,
+[data-theme='wyrd'].theme-dark .bg-green-100,
+[data-theme='wyrd'].theme-dark .bg-green-300 { background-color: color-mix(in srgb, var(--w-ok) 22%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-surface-500 { background-color: var(--w-surface); }
+[data-theme='wyrd'].theme-dark .bg-success-300 { background-color: color-mix(in srgb, var(--w-ok) 25%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-error-500 { background-color: color-mix(in srgb, var(--w-danger) 30%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-retro-orange-100 { background-color: color-mix(in srgb, var(--w-warn) 20%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-primary-400,
+[data-theme='wyrd'].theme-dark .bg-primary-500 { background-color: var(--w-blue-soft); }
+[data-theme='wyrd'].theme-dark .bg-primary-500.text-white { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .bg-primary-700,
+[data-theme='wyrd'].theme-dark .bg-primary-800 { background-color: var(--w-surface); }
+[data-theme='wyrd'].theme-dark .bg-secondary-500 { background-color: color-mix(in srgb, var(--w-lime) 24%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .h-2.bg-primary-800 { background-color: var(--w-blue); }
+
+/* ─── Hovers ─── */
+[data-theme='wyrd'].theme-dark .hover\:bg-gray-50:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-gray-100:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-gray-200:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-slate-50:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-slate-100:hover { background-color: var(--w-surface-2); }
+[data-theme='wyrd'].theme-dark .hover\:bg-primary-50:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-primary-100:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-primary-200:hover { background-color: var(--w-blue-soft); }
+[data-theme='wyrd'].theme-dark .bg-primary-500:hover { background-color: color-mix(in srgb, var(--w-blue) 22%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-secondary-500:hover { background-color: color-mix(in srgb, var(--w-lime) 32%, var(--w-surface)); }
+
+/* ─── Elevation ─── */
+[data-theme='wyrd'].theme-dark [class*="shadow-["] { box-shadow: none !important; }
+
+/* shadow-primary resolves through --color-primary-700, which in dark is the
+   bright accent #7a8cff — a neon bar at 5px offset. Accent is signal, not
+   decoration, so panels get the same quiet edge as everything else. */
+[data-theme='wyrd'].theme-dark .shadow-primary { box-shadow: 5px 5px 0 0 var(--w-line); }
+[data-theme='wyrd'].theme-dark .shadow-primary-small { box-shadow: 2px 2px 0 0 var(--w-line); }
+
+/* ─── Nav ─── */
+[data-theme='wyrd'].theme-dark nav .bg-surface-50 { background-color: var(--w-surface); }
+[data-theme='wyrd'].theme-dark nav button.border:hover,
+[data-theme='wyrd'].theme-dark nav .ms-6 button:hover { background-color: var(--w-surface-2); }
+[data-theme='wyrd'].theme-dark nav a.active { color: var(--w-blue); }
+[data-theme='wyrd'].theme-dark .sticky h1 .font-bold.text-primary-800 { color: var(--w-blue); }
+
+/* Navbar underline. Navbar.svelte's own <style> block hardcodes a dark-mode
+   text-decoration-color under [data-theme='opsml'], so Wyrd needs its own —
+   otherwise dark mode falls back to the light rule's --color-secondary-300. */
+[data-theme='wyrd'].theme-dark nav a:hover,
+[data-theme='wyrd'].theme-dark nav a:focus,
+[data-theme='wyrd'].theme-dark nav a.active { text-decoration-color: var(--w-lime); }
+
+/* ─── Auth forms (mirrors opsml-theme.css:564) ─── */
+[data-theme='wyrd'].theme-dark form input,
+[data-theme='wyrd'].theme-dark textarea {
+	background-color: var(--w-surface-2);
+	border-color: var(--w-line);
+	color: var(--w-text);
+}
+[data-theme='wyrd'].theme-dark form input::placeholder { color: var(--w-dim); }
+[data-theme='wyrd'].theme-dark form label { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark form a { color: var(--w-blue); }
+
+/* ─── Markdown (github-markdown-dark.css is brand-agnostic; these must win) ─── */
+[data-theme='wyrd'].theme-dark .markdown-body {
+	color: var(--w-text);
+	background-color: transparent;
+}
+[data-theme='wyrd'].theme-dark .markdown-body a { color: var(--w-blue); }
+[data-theme='wyrd'].theme-dark .markdown-body a:hover { color: var(--w-lime); }
+[data-theme='wyrd'].theme-dark .markdown-body h6 { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark .markdown-body hr { background-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .markdown-body blockquote {
+	color: var(--w-muted);
+	border-left-color: var(--w-line);
+}
+[data-theme='wyrd'].theme-dark .markdown-body code,
+[data-theme='wyrd'].theme-dark .markdown-body pre,
+[data-theme='wyrd'].theme-dark .markdown-body .hljs {
+	background-color: var(--w-surface-2);
+	color: var(--w-text);
+}
+[data-theme='wyrd'].theme-dark .markdown-body pre code { background-color: transparent; }
+[data-theme='wyrd'].theme-dark .markdown-body img { background-color: transparent; }
+[data-theme='wyrd'].theme-dark .markdown-body table tr {
+	background-color: transparent;
+	border-top-color: var(--w-line);
+}
+[data-theme='wyrd'].theme-dark .markdown-body table tr:nth-child(2n) { background-color: var(--w-surface-2); }
+[data-theme='wyrd'].theme-dark .markdown-body table td { border-color: var(--w-line); }
+
+/* ─── SvelteFlow span graph ─── */
+[data-theme='wyrd'].theme-dark .span-graph-container {
+	--span-node-text: var(--w-text);
+	--span-node-shadow: none;
+	--span-node-ring: var(--w-blue);
+	--span-badge-text: var(--w-muted);
+	--span-badge-border: var(--w-line);
+	--span-handle-bg: var(--w-blue);
+	--span-handle-border: var(--w-bg);
+}
+[data-theme='wyrd'].theme-dark .span-graph-container :global(.span-node) {
+	background: var(--w-surface) !important;
+	border-color: var(--w-line) !important;
+}
+[data-theme='wyrd'].theme-dark .span-graph-container :global(.span-node.is-selected) {
+	background: var(--w-blue-soft) !important;
+	border-color: var(--w-blue) !important;
+}
+[data-theme='wyrd'].theme-dark .span-graph-container :global(.span-node:has(.text-error-600)) {
+	background: color-mix(in srgb, var(--w-danger) 14%, var(--w-surface)) !important;
+	border-color: color-mix(in srgb, var(--w-danger) 55%, var(--w-line)) !important;
+}
+[data-theme='wyrd'].theme-dark .span-graph-container :global(.service-badge) {
+	background: var(--w-surface-2) !important;
+	border-color: var(--w-line) !important;
+	color: var(--w-muted) !important;
+}
+[data-theme='wyrd'].theme-dark .span-graph-container :global(.span-duration) { color: var(--w-dim) !important; }
+[data-theme='wyrd'].theme-dark .span-graph-container :global(.depth-badge) { background: var(--w-blue-soft) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Typography + decorative classes
+
+   These mirror opsml-theme.css:584-677, which is also [data-theme]-scoped and
+   so would leave .gradient-*, .grain and .warn-color completely unstyled here.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Headings take Space Grotesk; the wordmark takes Fraunces via .wyrd-wordmark */
+[data-theme='wyrd'] h1,
+[data-theme='wyrd'] h2,
+[data-theme='wyrd'] h3,
+[data-theme='wyrd'] h4 {
+	font-family: var(--font-heading);
+	letter-spacing: -0.015em;
+}
+[data-theme='wyrd'] .wyrd-wordmark {
+	font-family: var(--font-display);
+	font-optical-sizing: auto;
+	letter-spacing: -0.02em;
+	/* The navbar is bg-primary-700 in both modes, so the wordmark is paper on
+	   blue in light and the same warm off-white on near-black in dark. */
+	color: #f2f0ea;
+}
+[data-theme='wyrd'].theme-dark .wyrd-wordmark { color: var(--w-text); }
+
+[data-theme='wyrd'] .gradient-primary {
+	background: linear-gradient(135deg, var(--retro-primary-from) 0%, var(--retro-primary-mid) 48%, var(--retro-primary-to) 100%);
+}
+[data-theme='wyrd'] .gradient-secondary {
+	background: linear-gradient(135deg, var(--retro-secondary-from) 0%, var(--retro-secondary-mid) 52%, var(--retro-secondary-to) 100%);
+}
+[data-theme='wyrd'] .gradient-tertiary {
+	background: linear-gradient(135deg, var(--retro-tertiary-from) 0%, var(--retro-tertiary-mid) 50%, var(--retro-tertiary-to) 100%);
+}
+[data-theme='wyrd'] .gradient-success {
+	background: linear-gradient(135deg, var(--retro-success-from) 0%, var(--retro-success-mid) 50%, var(--retro-success-to) 100%);
+}
+[data-theme='wyrd'] .gradient-warning {
+	background: linear-gradient(135deg, var(--retro-warning-from) 0%, var(--retro-warning-mid) 52%, var(--retro-warning-to) 100%);
+}
+[data-theme='wyrd'] .gradient-error {
+	background: linear-gradient(135deg, var(--retro-error-from) 0%, var(--retro-error-mid) 50%, var(--retro-error-to) 100%);
+}
+
+/* No glow — the mockup's product chrome is flat ink and hard offsets only. */
+[data-theme='wyrd'] .neo-glow {
+	position: relative;
+	box-shadow: 0 0 0 2px var(--border), 3px 3px 0 0 var(--border);
+}
+[data-theme='wyrd'].theme-dark .neo-glow {
+	box-shadow: 0 0 0 1px var(--w-line);
+}
+
+[data-theme='wyrd'] .grain { position: relative; }
+[data-theme='wyrd'] .grain::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		repeating-radial-gradient(circle at 30% 30%, rgba(16 16 20 / 0.06) 0 1px, transparent 1px 3px),
+		repeating-linear-gradient(45deg, rgba(255 255 255 / 0.05) 0 2px, transparent 2px 4px);
+	mix-blend-mode: soft-light;
+	opacity: .45;
+	border-radius: inherit;
+}
+[data-theme='wyrd'].theme-dark .grain::before { opacity: .25; }
+
+[data-theme='wyrd'] .warn-color {
+	background-color: var(--retro-orange-from);
+	border: 1px solid var(--retro-orange-to);
+	color: var(--retro-orange-to);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Raw Tailwind palette classes — beyond parity
+
+   ~69 literal palette utilities (bg-gray-50, text-slate-500, bg-purple-100 …)
+   are used across the app. They compile to fixed hex values and follow no
+   theme, so each must be patched explicitly.
+
+   opsml-theme.css patches only a subset — it covers .bg-slate-50 and
+   .hover\:bg-gray-50:hover but never plain .bg-gray-50, which is what the
+   eval/workflow result rows use. Against OpsML's dark surfaces some of those
+   holes are survivable; against Wyrd's #0b0c12 a missed .bg-gray-50 is a
+   white bar. This block closes all of them.
+
+   Inventory regenerated with:
+     grep -rhoE "(hover:|odd:|even:|focus:)?(bg|text|border|divide)-(slate|gray
+       |red|orange|amber|green|emerald|blue|purple|pink)-(50|100|...|950)" src/
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Light: only the off-brand hues are remapped. Neutral greys read fine on
+      paper, but purple/pink/blue chips fight a blue-branded UI. ── */
+[data-theme='wyrd']:not(.theme-dark) .bg-purple-100,
+[data-theme='wyrd']:not(.theme-dark) .bg-pink-100,
+[data-theme='wyrd']:not(.theme-dark) .bg-blue-100 { background-color: #e9edfd; }
+[data-theme='wyrd']:not(.theme-dark) .hover\:bg-purple-200:hover { background-color: #d6ddfb; }
+[data-theme='wyrd']:not(.theme-dark) .text-purple-600,
+[data-theme='wyrd']:not(.theme-dark) .text-purple-900,
+[data-theme='wyrd']:not(.theme-dark) .text-pink-700,
+[data-theme='wyrd']:not(.theme-dark) .text-blue-400,
+[data-theme='wyrd']:not(.theme-dark) .text-blue-600,
+[data-theme='wyrd']:not(.theme-dark) .text-blue-700,
+[data-theme='wyrd']:not(.theme-dark) .text-blue-800 { color: #2745e8; }
+[data-theme='wyrd']:not(.theme-dark) .border-blue-800 { border-color: #2745e8; }
+[data-theme='wyrd']:not(.theme-dark) .text-emerald-600 { color: #2f9e44; }
+[data-theme='wyrd']:not(.theme-dark) .bg-emerald-100 { background-color: #dff3e3; }
+
+/* ── Dark ── */
+
+/* neutrals → surfaces */
+[data-theme='wyrd'].theme-dark .bg-gray-50,
+[data-theme='wyrd'].theme-dark .bg-gray-100,
+[data-theme='wyrd'].theme-dark .bg-slate-50,
+[data-theme='wyrd'].theme-dark .bg-slate-100 { background-color: var(--w-surface-2); }
+[data-theme='wyrd'].theme-dark .bg-gray-200,
+[data-theme='wyrd'].theme-dark .bg-gray-300,
+[data-theme='wyrd'].theme-dark .bg-slate-300 { background-color: var(--w-line-soft); }
+[data-theme='wyrd'].theme-dark .bg-gray-400 { background-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .bg-slate-700,
+[data-theme='wyrd'].theme-dark .bg-slate-900 { background-color: var(--w-bg); }
+[data-theme='wyrd'].theme-dark .hover\:bg-gray-50:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-gray-100:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-slate-50:hover,
+[data-theme='wyrd'].theme-dark .hover\:bg-slate-100:hover { background-color: var(--w-line-soft); }
+
+/* semantic tints */
+[data-theme='wyrd'].theme-dark .bg-green-50,
+[data-theme='wyrd'].theme-dark .bg-green-100,
+[data-theme='wyrd'].theme-dark .bg-green-300,
+[data-theme='wyrd'].theme-dark .bg-emerald-100 { background-color: color-mix(in srgb, var(--w-ok) 20%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-green-500 { background-color: color-mix(in srgb, var(--w-ok) 45%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-red-100,
+[data-theme='wyrd'].theme-dark .bg-red-300 { background-color: color-mix(in srgb, var(--w-danger) 20%, var(--w-surface)); }
+[data-theme='wyrd'].theme-dark .bg-orange-100 { background-color: color-mix(in srgb, var(--w-warn) 20%, var(--w-surface)); }
+
+/* brand-adjacent hues → blue */
+[data-theme='wyrd'].theme-dark .bg-blue-100,
+[data-theme='wyrd'].theme-dark .bg-purple-100,
+[data-theme='wyrd'].theme-dark .bg-pink-100 { background-color: var(--w-blue-soft); }
+[data-theme='wyrd'].theme-dark .hover\:bg-purple-200:hover { background-color: color-mix(in srgb, var(--w-blue) 28%, var(--w-surface)); }
+
+/* text */
+[data-theme='wyrd'].theme-dark .text-gray-300,
+[data-theme='wyrd'].theme-dark .text-gray-400,
+[data-theme='wyrd'].theme-dark .text-slate-400 { color: var(--w-dim); }
+[data-theme='wyrd'].theme-dark .text-gray-500,
+[data-theme='wyrd'].theme-dark .text-gray-600,
+[data-theme='wyrd'].theme-dark .text-slate-500,
+[data-theme='wyrd'].theme-dark .text-slate-600 { color: var(--w-muted); }
+[data-theme='wyrd'].theme-dark .text-gray-700,
+[data-theme='wyrd'].theme-dark .text-gray-800,
+[data-theme='wyrd'].theme-dark .text-gray-900,
+[data-theme='wyrd'].theme-dark .text-slate-700,
+[data-theme='wyrd'].theme-dark .text-slate-800,
+[data-theme='wyrd'].theme-dark .text-slate-900 { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .hover\:text-gray-600:hover { color: var(--w-text); }
+[data-theme='wyrd'].theme-dark .text-green-400,
+[data-theme='wyrd'].theme-dark .text-green-600,
+[data-theme='wyrd'].theme-dark .text-green-800,
+[data-theme='wyrd'].theme-dark .text-green-900,
+[data-theme='wyrd'].theme-dark .text-emerald-600 { color: var(--w-ok); }
+[data-theme='wyrd'].theme-dark .text-red-500,
+[data-theme='wyrd'].theme-dark .text-red-800 { color: var(--w-danger); }
+[data-theme='wyrd'].theme-dark .text-orange-600 { color: var(--w-warn); }
+[data-theme='wyrd'].theme-dark .text-blue-400,
+[data-theme='wyrd'].theme-dark .text-blue-600,
+[data-theme='wyrd'].theme-dark .text-blue-700,
+[data-theme='wyrd'].theme-dark .text-blue-800,
+[data-theme='wyrd'].theme-dark .text-purple-600,
+[data-theme='wyrd'].theme-dark .text-purple-900,
+[data-theme='wyrd'].theme-dark .text-pink-700 { color: var(--w-blue); }
+
+/* borders + dividers */
+[data-theme='wyrd'].theme-dark .border-gray-100,
+[data-theme='wyrd'].theme-dark .border-gray-200,
+[data-theme='wyrd'].theme-dark .border-gray-300,
+[data-theme='wyrd'].theme-dark .border-slate-200,
+[data-theme='wyrd'].theme-dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+[data-theme='wyrd'].theme-dark .divide-gray-300 > :not([hidden]) ~ :not([hidden]) { border-color: var(--w-line-soft); }
+[data-theme='wyrd'].theme-dark .border-gray-500,
+[data-theme='wyrd'].theme-dark .border-gray-600,
+[data-theme='wyrd'].theme-dark .border-gray-900,
+[data-theme='wyrd'].theme-dark .hover\:border-slate-300:hover { border-color: var(--w-line); }
+[data-theme='wyrd'].theme-dark .border-blue-800 { border-color: var(--w-blue); }
+[data-theme='wyrd'].theme-dark .border-green-700,
+[data-theme='wyrd'].theme-dark .border-green-800 { border-color: var(--w-ok); }
+[data-theme='wyrd'].theme-dark .border-red-800 { border-color: var(--w-danger); }

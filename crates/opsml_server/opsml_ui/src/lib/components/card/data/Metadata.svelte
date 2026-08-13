@@ -9,6 +9,7 @@
   import FeatureTable from "../FeatureTable.svelte";
   import { RegistryType } from "$lib/utils";
 
+  import { brandStore } from "$lib/components/settings/brand.svelte";
   let {
       card,
       interfaceMetadata,
@@ -62,7 +63,7 @@ datacard = registry.load_card(uid="${card.uid}")
     <Pill key="Name" value={card.name} textSize="text-sm"/>
     <Pill key="Version" value={card.version} textSize="text-sm"/>
     <Pill key="Interface Type" value={interfaceMetadata.interface_type} textSize="text-sm"/>
-    <Pill key="OpsML Version" value={card.opsml_version} textSize="text-sm"/>
+    <Pill key="{brandStore.productName} Version" value={card.opsml_version} textSize="text-sm"/>
 
   </div>
 

@@ -6,6 +6,7 @@
 @import '@skeletonlabs/skeleton';
 @import '@skeletonlabs/skeleton/optional/presets';
 @import "../opsml-theme.css";
+@import "../wyrd-theme.css";
 @import '@fontsource/roboto/400.css';
 @import '@fontsource/roboto/500.css';
 @import '@fontsource/roboto/700.css';
@@ -13,6 +14,11 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/700.css';
+
+/* Wyrd brand faces — only referenced under [data-theme='wyrd'] */
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/fraunces';
 
 @source '../node_modules/@skeletonlabs/skeleton-svelte/dist';
 

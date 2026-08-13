@@ -14,6 +14,7 @@
   import { deserialize } from '$app/forms';
   import type { ActionResult } from '@sveltejs/kit';
 
+  import { brandStore } from "$lib/components/settings/brand.svelte";
   // @ts-ignore
   let { previousPath }: PageProps = $props();
 
@@ -94,7 +95,7 @@
 
       <img alt="OpsML logo" class="mx-auto -mt-12 mb-2 w-20" src={logo}>
       <h1 class="pt-1 text-center text-lg font-bold text-primary-800">Log In</h1>
-      <p class="mb-4 text-center text-primary-800 text-sm">New to OpsML?
+      <p class="mb-4 text-center text-primary-800 text-sm">New to {brandStore.productName}?
         <a class="underline hover:text-primary-700" href={UiPaths.REGISTER}>Register</a>
       </p>
 

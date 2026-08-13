@@ -11,6 +11,7 @@
   import ResponseSchemaModal from "./ResponseSchemaModal.svelte";
   import EvalTasksModal from "./common/EvalTasksModal.svelte";
 
+  import { brandStore } from "$lib/components/settings/brand.svelte";
   let { card } = $props<{ card: PromptCard }>();
 
   let useCardContent = $state('');
@@ -51,7 +52,7 @@ card = registry.load_card(uid="${card.uid}")
     <Pill key="Space" value={card.space} textSize="text-sm"/>
     <Pill key="Name" value={card.name} textSize="text-sm"/>
     <Pill key="Version" value={card.version} textSize="text-sm"/>
-    <Pill key="OpsML Version" value={card.opsml_version} textSize="text-sm"/>
+    <Pill key="{brandStore.productName} Version" value={card.opsml_version} textSize="text-sm"/>
   </div>
 
   <!-- Associated Cards -->

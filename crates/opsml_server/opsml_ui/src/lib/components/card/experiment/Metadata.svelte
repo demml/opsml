@@ -11,6 +11,7 @@
   import { type Parameter } from "$lib/components/card/card_interfaces/experimentcard";
   import ParameterModal from "./ParameterModal.svelte";
 
+  import { brandStore } from "$lib/components/settings/brand.svelte";
 let {
     card,
     parameters
@@ -60,7 +61,7 @@ experimentcard = registry.load_card(uid="${card.uid}")
     <Pill key="Space" value={card.space} textSize="text-sm" />
     <Pill key="Name" value={card.name} textSize="text-sm" />
     <Pill key="Version" value={card.version} textSize="text-sm" />
-    <Pill key="OpsML Version" value={card.opsml_version} textSize="text-sm" />
+    <Pill key="{brandStore.productName} Version" value={card.opsml_version} textSize="text-sm" />
 
   </div>
 

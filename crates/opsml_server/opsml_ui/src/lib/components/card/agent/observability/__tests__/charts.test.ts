@@ -16,6 +16,16 @@ vi.mock('$lib/components/viz/utils', () => ({
     zoomBg: '#fff',
   }),
   getTooltip: () => ({}),
+  // Series 1-6 in order. The assertions below check which *index* each chart
+  // role maps to, so these stay the default palette rather than any brand's.
+  getSeriesColors: (alpha = 1) => [
+    `rgba(163, 135, 239, ${alpha})`,
+    `rgba(95, 214, 141, ${alpha})`,
+    `rgba(135, 170, 240, ${alpha})`,
+    `rgba(253, 220, 90, ${alpha})`,
+    `rgba(249, 178, 94, ${alpha})`,
+    `rgba(254, 108, 107, ${alpha})`,
+  ],
 }));
 
 vi.mock('date-fns', () => ({

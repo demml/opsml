@@ -6,6 +6,7 @@
   import CodeModal from "$lib/components/card/CodeModal.svelte";
 
 
+  import { brandStore } from "$lib/components/settings/brand.svelte";
   async function gotoLogin() {
     goto(UiPaths.LOGIN);
   }
@@ -45,7 +46,7 @@ export OPSML_PASSWORD={{password}}
   <div class="z-10 mx-auto rounded-2xl bg-surface-50 border-black border-2 shadow p-4 md:w-md md:px-5">
 
     <img alt="OpsML logo" class="mx-auto -mt-12 mb-3 w-20" src={logo}>
-    <h1 class="pt-1 text-center text-lg font-bold text-primary-800">Welcome to OpsML!</h1>
+    <h1 class="pt-1 text-center text-lg font-bold text-primary-800">Welcome to {brandStore.productName}!</h1>
 
     <div class="mb-8 grid grid-cols-1 gap-3">
       <div>

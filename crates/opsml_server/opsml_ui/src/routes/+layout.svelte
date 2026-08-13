@@ -7,6 +7,7 @@
     import { ToastProvider } from '@skeletonlabs/skeleton-svelte';
     import { uiSettingsStore } from "$lib/components/settings/settings.svelte";
     import { themeStore } from "$lib/components/settings/theme.svelte";
+    import { brandStore } from "$lib/components/settings/brand.svelte";
     import { devMockStore } from "$lib/components/settings/mockMode.svelte";
 
     let { data, children } = $props();
@@ -15,6 +16,7 @@
     // Initial sync: runs client-side only, after SSR hydration.
     onMount(() => {
         uiSettingsStore.initialize(data.settings);
+        brandStore.initialize();
         themeStore.initialize(data.settings?.theme_preference, data.username);
         devMockStore.initialize(Boolean(data.devMockEnabled));
         setTimeout(() => {

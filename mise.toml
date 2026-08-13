@@ -7,9 +7,9 @@ legacy_version_file = false
 # Pinning them here shadows matrix/toolchain selections when mise-action updates PATH.
 cmake = "3.26.4"
 protoc = "33.2"
-uv = "0.11.0"
-"npm:pnpm" = "10"
-node = "24.15.0"
+uv = "latest"
+pnpm = "latest"
+node = "26"
 
 [env]
 UI_DIR = "crates/opsml_server/opsml_ui"

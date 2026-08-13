@@ -33,57 +33,52 @@ export function getCssVar(name: string, fallback: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-function isDarkMode(): boolean {
-  if (!browser) return false;
-  return document.documentElement.classList.contains('theme-dark');
+// Every theme defines the full --chart-* set for both modes, so these read the
+// same way regardless of brand or light/dark. The literals are only reached
+// during SSR and in jsdom, where getComputedStyle returns nothing.
+export function getChartTheme(): ChartTheme {
+  return {
+    textColor: getCssVar('--chart-text-color', 'rgb(0, 0, 0)'),
+    gridColor: getCssVar('--chart-grid-color', 'rgba(0, 0, 0, 0.1)'),
+    axisColor: getCssVar('--chart-axis-color', 'rgb(0, 0, 0)'),
+    tooltipBg: getCssVar('--chart-tooltip-bg', 'rgba(255, 255, 255, 1)'),
+    tooltipBorder: getCssVar('--chart-tooltip-border', 'rgb(0, 0, 0)'),
+    tooltipText: getCssVar('--chart-tooltip-text', 'rgb(0, 0, 0)'),
+    zoomBorder: getCssVar('--chart-zoom-border', 'rgb(163, 135, 239)'),
+    zoomBg: getCssVar('--chart-zoom-bg', 'rgba(163, 135, 239, 0.3)'),
+  };
 }
 
-export function getChartTheme(): ChartTheme {
-  if (isDarkMode()) {
-    return {
-      textColor: getCssVar('--chart-text-color', 'oklch(80% 0.10 160)'),
-      gridColor: getCssVar('--chart-grid-color', 'rgba(68, 204, 128, 0.15)'),
-      axisColor: getCssVar('--chart-axis-color', 'oklch(70% 0.14 160)'),
-      tooltipBg: getCssVar('--chart-tooltip-bg', 'oklch(15% 0.02 160)'),
-      tooltipBorder: getCssVar('--chart-tooltip-border', 'rgba(68, 204, 128, 0.4)'),
-      tooltipText: getCssVar('--chart-tooltip-text', 'oklch(85% 0.10 160)'),
-      zoomBorder: getCssVar('--chart-zoom-border', 'oklch(75% 0.18 160)'),
-      zoomBg: getCssVar('--chart-zoom-bg', 'rgba(68, 204, 128, 0.3)'),
-    };
-  }
-  return {
-    textColor: 'rgb(0, 0, 0)',
-    gridColor: 'rgba(0, 0, 0, 0.1)',
-    axisColor: 'rgb(0, 0, 0)',
-    tooltipBg: 'rgba(255, 255, 255, 1)',
-    tooltipBorder: 'rgb(0, 0, 0)',
-    tooltipText: 'rgb(0, 0, 0)',
-    zoomBorder: 'rgb(163, 135, 239)',
-    zoomBg: 'rgba(163, 135, 239, 0.3)',
-  };
+// Series tokens are authored as `rgba(r, g, b, 1)`, so applying an alpha is a
+// channel swap rather than a colour-space conversion.
+function withAlpha(css: string, alpha: number): string {
+  if (alpha === 1) return css;
+  const m = css.match(/rgba?\(([^)]+)\)/);
+  if (!m) return css;
+  const [r, g, b] = m[1].split(',').map((p) => p.trim());
+  if (r === undefined || g === undefined || b === undefined) return css;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+const FALLBACK_SERIES = [
+  'rgba(163, 135, 239, 1)', // primary-500
+  'rgba(95, 214, 141, 1)',  // secondary-500
+  'rgba(135, 170, 240, 1)', // tertiary-500
+  'rgba(253, 220, 90, 1)',  // success-500
+  'rgba(249, 178, 94, 1)',  // warning-500
+  'rgba(254, 108, 107, 1)', // error-500
+];
+
+/** The six themed series colours, in order, with `alpha` applied. */
+export function getSeriesColors(alpha: number = 1): string[] {
+  return FALLBACK_SERIES.map((fallback, i) =>
+    withAlpha(getCssVar(`--chart-series-${i + 1}`, fallback), alpha),
+  );
 }
 
 // Generate an array of colors with optional alpha
 export function generateColors(count: number, alpha: number = 1): string[] {
-  const dark = isDarkMode();
-  const colors = dark
-    ? [
-        `rgba(68, 204, 128, ${alpha})`,   // terminal green
-        `rgba(204, 170, 68, ${alpha})`,    // amber
-        `rgba(68, 180, 204, ${alpha})`,    // cyan
-        `rgba(100, 220, 100, ${alpha})`,   // bright green
-        `rgba(50, 160, 100, ${alpha})`,    // muted green
-        `rgba(200, 80, 80, ${alpha})`,     // muted red
-      ]
-    : [
-        `rgba(163, 135, 239, ${alpha})`, // primary-500
-        `rgba(95, 214, 141, ${alpha})`,  // secondary-500
-        `rgba(135, 170, 240, ${alpha})`, // tertiary-500
-        `rgba(253, 220, 90, ${alpha})`,  // success-500
-        `rgba(249, 178, 94, ${alpha})`,  // warning-500
-        `rgba(254, 108, 107, ${alpha})`, // error-500
-      ];
-
+  const colors = getSeriesColors(alpha);
   return Array(count)
     .fill(null)
     .map((_, i) => colors[i % colors.length]);
